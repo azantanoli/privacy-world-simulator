@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Privacy World</title>
+<style>
+
+body{
+background:#0a0a0f;
+font-family:Arial;
+color:white;
+text-align:center;
+padding-top:80px;
+}
+
+.box{
+background:#151522;
+width:350px;
+margin:auto;
+padding:30px;
+border-radius:12px;
+box-shadow:0 0 20px rgba(128,0,255,0.5);
+}
+
+input{
+width:90%;
+padding:10px;
+margin:8px;
+border:none;
+border-radius:6px;
+}
+
+button{
+padding:10px 20px;
+background:#7a3cff;
+border:none;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+.banner{
+background:#7a3cff;
+padding:10px;
+margin-bottom:20px;
+border-radius:6px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>Welcome to Privacy World</h1>
+
+<div class="banner">
+Transaction encrypted 🔒
+</div>
+
+<h3>Sign Up</h3>
+
+<input id="username" placeholder="Username"><br>
+<input id="email" placeholder="Email"><br>
+<input id="password" type="password" placeholder="Password"><br>
+
+<button onclick="signup()">Create Account</button>
+
+<h3>Login</h3>
+
+<input id="loginEmail" placeholder="Email"><br>
+<input id="loginPass" type="password" placeholder="Password"><br>
+
+<button onclick="login()">Login</button>
+
+<p id="status"></p>
+
+</div>
+
+<script>
+
+function signup(){
+
+let email=document.getElementById("email").value
+let pass=document.getElementById("password").value
+
+localStorage.setItem("email",email)
+localStorage.setItem("pass",pass)
+
+document.getElementById("status").innerHTML="Account Created"
+
+}
+
+function login(){
+
+let email=document.getElementById("loginEmail").value
+let pass=document.getElementById("loginPass").value
+
+let savedEmail=localStorage.getItem("email")
+let savedPass=localStorage.getItem("pass")
+
+if(email==savedEmail && pass==savedPass){
+
+document.getElementById("status").innerHTML="Login Success 🔓"
+
+}else{
+
+document.getElementById("status").innerHTML="Wrong Email or Password"
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
